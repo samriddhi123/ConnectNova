@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How It Works — ConnectNova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <main class="how-it-works">
+      <div class="how-it-works__scale">
+        <header class="site-header" aria-label="Site header"></header>
+
+        <p class="page-label">HOW IT WORKS</p>
+
+        <section class="hero-cards" aria-label="Profile Search and AI Ranking">
+          <img
+            class="hero-cards__image animate animate--both"
+            src="assets/HEADER.png"
+            alt="Profile Search and AI Ranking feature overview"
+            width="1312"
+            height="533"
+          />
+        </section>
+
+        <section class="step step--1 animate" aria-labelledby="step-1-title">
+          <div class="step__number animate animate--left" aria-hidden="true">1</div>
+          <h2 class="step__title animate animate--left" id="step-1-title">Install Chrome Extension</h2>
+          <p class="step__description animate animate--left">
+            Add ConnectNova to your Chrome browser with a single click. No complex
+            setup required.
+          </p>
+          <div class="step__showcase animate animate--right">
+            <img
+              class="animate animate--right"
+              src="assets/step1-showcase-composite.png"
+              alt="ConnectNova Chrome Web Store extension page"
+              width="1312"
+              height="439"
+            />
+          </div>
+        </section>
+
+        <section class="step step--2 animate" aria-labelledby="step-2-title">
+          <div class="step__visual animate animate--right">
+            <img
+              class="animate animate--right"
+              src="assets/step2-visual-composite.png"
+              alt="LinkedIn search with ConnectNova profile collection plugin"
+              width="689"
+              height="450"
+            />
+          </div>
+          <div class="step__number animate animate--left" aria-hidden="true">2</div>
+          <h2 class="step__title animate animate--left" id="step-2-title">
+            Search on LinkedIn &amp; Collect Profiles
+          </h2>
+          <p class="step__description animate animate--left">
+            Run your regular search on LinkedIn and then let the ConnectNova plugin
+            collect candidate profiles automatically.
+          </p>
+        </section>
+
+        <section class="step step--3 animate" aria-labelledby="step-3-title">
+          <div class="step__number animate animate--right" aria-hidden="true">3</div>
+          <h2 class="step__title animate animate--right" id="step-3-title">
+            Enter Requirements &amp; View Rankings
+          </h2>
+          <p class="step__description animate animate--right">
+            Input your specific search criteria and ConnectNova will intelligently
+            re-rank the results based on the profile matches.
+          </p>
+          <div class="step__visual animate animate--left">
+            <img
+              class="animate animate--left"
+              src="assets/step3-visual-composite.png"
+              alt="Enter requirements form and top candidates ranking dashboard"
+              width="670"
+              height="461"
+            />
+          </div>
+        </section>
+
+        <script>
+          // Reveal animated elements on scroll for reliable section transitions.
+          document.addEventListener('DOMContentLoaded', function () {
+            const stagger = 90; // ms between child reveals inside a step
+            const stepElements = Array.from(document.querySelectorAll('.step'));
+            const animatedTargets = [];
+
+            stepElements.forEach(step => {
+              const animatedChildren = [step, ...step.querySelectorAll('.animate')];
+              animatedChildren.forEach((el, index) => {
+                el.dataset.delay = `${index * stagger}ms`;
+                animatedTargets.push(el);
+              });
+            });
+
+            const hero = document.querySelector('.hero-cards .animate');
+            if (hero) {
+              hero.dataset.delay = '60ms';
+              animatedTargets.push(hero);
+            }
+
+            function revealElements() {
+              animatedTargets.forEach(el => {
+                if (el.classList.contains('is-visible')) return;
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.85) {
+                  el.style.transitionDelay = el.dataset.delay || '0ms';
+                  el.classList.add('is-visible');
+                }
+              });
+            }
+
+            revealElements();
+            window.addEventListener('scroll', () => requestAnimationFrame(revealElements));
+          });
+        </script>
+      </div>
+    </main>
+  </body>
+</html>
